@@ -6,7 +6,7 @@
     <title>Portfólio de Lau</title>
     <style>
         /* --- RESET E VARIÁVEIS --- */
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -47,18 +47,22 @@
             text-shadow: 0 0 15px var(--pink-glow);
         }
 
-        /* --- GRID DOS PROJETOS (Ajustado para caber mais itens ao lado) --- */
+        /* --- GRID DOS PROJETOS (Maiores, centralizados e lado a lado) --- */
         main {
-            max-width: 1100px;
+            max-width: 1400px;
             width: 100%;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Imagens menores e lado a lado */
-            gap: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
             justify-content: center;
+            align-items: stretch;
+            gap: 2rem;
+            margin: 0 auto;
         }
 
         /* --- CARDS AESTHETIC --- */
         main > div {
+            width: 340px;
+            max-width: 100%;
             background-color: var(--card-bg);
             border: 1px solid rgba(255, 209, 220, 0.2);
             border-radius: 16px;
@@ -78,12 +82,12 @@
         }
 
         main h3 {
-            font-size: 0.95rem; /* Ajustado proporcionalmente */
+            font-size: 0.95rem;
             color: var(--pink-baby);
             margin-bottom: 1rem;
             font-weight: 500;
             letter-spacing: 0.5px;
-            min-height: 2.4rem; /* Alinha os títulos mesmo se tiverem tamanhos diferentes */
+            min-height: 2.4rem;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -147,14 +151,14 @@
         <div>
             <h3>My little pony</h3>
             <a href="./html/mlp.html">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaTwHuZ4QPvJncu6VsjlkCrK0M73xpfOp7ttiRz8TeOg&s=10" alt="mlp">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaTwHuZ4QPvJncu6VsjlkCrK0M73xpfOp7ttiRz8TeOg&s=10" alt="mlp">
             </a>
         </div>
         <div>
             <h3>Sorteador</h3>
             <a href="./html/sorteador.html">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTv54KEtqD7b_hqiBqt3rSDA-LQORCeBHA2lYAukyQuuPIs7zqnMmTj-_E&s=10" alt="sorteador">
-        </a>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTv54KEtqD7b_hqiBqt3rSDA-LQORCeBHA2lYAukyQuuPIs7zqnMmTj-_E&s=10" alt="sorteador">
+            </a>
         </div>
     </main>
 
