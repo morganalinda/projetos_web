@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Compras ♡ To Heart Edition</title>
+  <!-- Fontes estilo editorial / mangá retrô -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../CSS/estilo_lista.css">
+  <!-- Link CSS exato solicitado -->
+  <link rel="stylesheet" href="../CSS/estilo_lista.css">
+</head>
+<body>
+
+  <main class="binder-container">
+    <!-- Cabeçalho superior preto estilo fichário -->
+    <header class="binder-header">
+      <div class="header-meta">
+        <span>Made with ♡</span>
+        <span>•</span>
+        <span>@ShoppingList</span>
+        <span>•</span>
+        <!-- Exemplo de href para voltar ao portfólio -->
+        <a href="../index.html" class="portfolio-link">← Voltar ao Portfólio</a>
+      </div>
+      <div class="header-date-bar">
+        <span>2026</span>
+        <span>SUPERMARKET ARCHIVE</span>
+      </div>
+    </header>
+
+    <!-- Aba Rosa Principal (Formulário) -->
+    <section class="folder-section pink-folder">
+      <div class="folder-tab pink-tab">01 • Adicionar Produto ♡</div>
+      <div class="folder-body">
+        <form id="shopping-form" class="add-form">
+          <div class="input-group">
+            <label for="item-name">Nome do Produto</label>
+            <input 
+              type="text" 
+              id="item-name" 
+              placeholder="Ex: Morangos, Sabão em pó..." 
+              required
+              autocomplete="off"
+            >
+          </div>
+
+          <div class="input-group">
+            <label for="item-category">Categoria</label>
+            <select id="item-category" required>
+              <option value="frutas">🍓 Frutas & Hortifruti</option>
+              <option value="limpeza">🫧 Limpeza</option>
+              <option value="mercearia">🍪 Mercearia</option>
+              <option value="congelados">❄️ Congelados</option>
+              <option value="outros">🎀 Outros</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-add">Adicionar +</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Faixa decorativa Polka Dot -->
+    <div class="polka-divider">
+      <span>★ CATEGORIAS ORGANIZADAS ★</span>
+    </div>
+
+    <!-- Área das Listas por Categoria -->
+    <section class="categories-grid" id="categories-container">
+      
+      <!-- Categoria: Frutas -->
+      <article class="category-card stamp-card" data-category="frutas">
+        <div class="card-header">
+          <h2>🍓 Frutas & Hortifruti</h2>
+          <span class="badge-count" id="count-frutas">0</span>
+        </div>
+        <ol class="ordered-list" id="list-frutas"></ol>
+      </article>
+
+      <!-- Categoria: Limpeza -->
+      <article class="category-card stamp-card" data-category="limpeza">
+        <div class="card-header">
+          <h2>🫧 Limpeza</h2>
+          <span class="badge-count" id="count-limpeza">0</span>
+        </div>
+        <ol class="ordered-list" id="list-limpeza"></ol>
+      </article>
+
+      <!-- Categoria: Mercearia -->
+      <article class="category-card stamp-card" data-category="mercearia">
+        <div class="card-header">
+          <h2>🍪 Mercearia</h2>
+          <span class="badge-count" id="count-mercearia">0</span>
+        </div>
+        <ol class="ordered-list" id="list-mercearia"></ol>
+      </article>
+
+      <!-- Categoria: Congelados -->
+      <article class="category-card stamp-card" data-category="congelados">
+        <div class="card-header">
+          <h2>❄️ Congelados</h2>
+          <span class="badge-count" id="count-congelados">0</span>
+        </div>
+        <ol class="ordered-list" id="list-congelados"></ol>
+      </article>
+
+      <!-- Categoria: Outros -->
+      <article class="category-card stamp-card" data-category="outros">
+        <div class="card-header">
+          <h2>🎀 Outros</h2>
+          <span class="badge-count" id="count-outros">0</span>
+        </div>
+        <ol class="ordered-list" id="list-outros"></ol>
+      </article>
+
+    </section>
+
+    <!-- Rodapé Preto estilo aba inferior -->
+    <footer class="binder-footer">
+      <p>TO HEART GROCERY ♡ Marque os itens pegos no corredor ou exclua quando quiser.</p>
+    </footer>
+  </main>
+
+  <!-- Script JS exato solicitado -->
+  <script src="../JS/script_lista.js"></script>
+</body>
+</html>
