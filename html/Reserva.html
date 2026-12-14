@@ -1,63 +1,472 @@
 <!DOCTYPE html>
- <html lang="pt-br">
- <head>
+<html lang="pt-br">
+
+<head>
+    <meta name="Autor" content="Lau Souza">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reserve!!</title>
-    <link rel="icon" href="https://img.icons8.com/?size=100&id=46551&format=png&color=000000">
- </head>
- <body style="color: lightpink;">
-        <h1 style="text-shadow: 2px 2px black;">Reserve!!</h1>
-        <fieldset>
-        <form>
-            <p><i><b>Reserve com a gente!
-Sonha em conhecer a Rússia?
-<br> Nós ajudamos você a transformar esse sonho em realidade! Escolha seu destino, planeje suas aventuras e prepare-se para conhecer cidades incríveis
-<br> paisagens fascinantes e uma cultura cheia de história !!!</i></b></p>
-<hr style="border-color: lightpink;">
-<br>
-            Nome: <input style="color: lightpink;" type="text" placeholder ="coloque aqui seu nome"><br>
-            <br>
-            E-mail: <input style="color: lightpink;""email" placeholder="E-mail" required><br>
-            <br>
-            Telefone: <input style="color: lightpink;" type="tel" placeholder="(XX) XXXXX-XXXX" size="30"><br>
-            <br>
-            Data de Nascimento: <input style="color: lightpink;" type="date"><br>
-            <br>
-            Sexo: <input style="color: lightpink;" type="radio" name="Sexo" >Feminino
-                    <input type="radio" name="Sexo" >Masculino
-                    <input type="radio" name="Sexo" >Outros <br>
-            <br>
-            Locais disponíveis para reserva: <select style="color: lightpink;" name="" id="">
-                <option value="">Escolha aqui</option>
-                <option value="">Moscou</option>
-                <option value="">São Petersburgo</option>
-                <option value="">Kazan</option>
-                <option value="">Sóchi</option>
-            </select><br>
-            <br>
-            Data da reserva: <input style="color: lightpink;" type="date"><br>
-            <br>
-            Horário da reserva: <input style="color: lightpink;" type="time"><br>
-            <br>
-            Quantos dias você(s) pretendem ficar? <input style="color: lightpink;" type="number" min="2" max="15"><br>
-            <br>
-            Quantidade de adultos: <input style="color: lightpink;" type="number" min="1" max="5""><br>
-            <br>
-            Quantidade de crianças: <input style="color: lightpink;" type="number" min="1" max="5"><br>
-            <br>
-            Tem animais de estimação?: <input style="color: lightpink;" type="radio" name="Tem animais de estimação?"> sim
-                                        <input style="color: lightpink;" type="radio" name="Tem animais de estimação?"> não <br>
-            <br>
-            Formas de pagamento: <input style="color: lightpink;" type="radio" name="Formas de pagamento"> Pix
-                                  <input style="color: lightpink;" type="radio" name="Formas de pagamento"> Débito  
-                                  <input style="color: lightpink;" type="radio" name="Formas de pagamento"> Crédito <br>
-                                  <br>
-            <input style="color: lightpink;" type="reset" value="Limpar">
-            <input style="color: lightpink;" type="submit" value="Enviar" onclick="alert('Enviado com sucesso !!!')"><br>
-            <br>
-            <a href="../html/turismo.html">Voltar a página inicial !!</a> 
-        </form>
-    </fieldset>
- </body>
- </html>
+    <title>Reserve sua Viagem | Descubra a Rússia</title>
+    <link rel="icon" type="image/x-icon" href="https://img.icons8.com/?size=100&id=n9U8ipe42Fep&format=png&color=CB7790">
+
+    <!-- Fontes Clássicas para Estética Vintage -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- RESET E PALETA VINTAGE --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --mauve-rosado: #A27A86;
+            --cinza-ameixa: #77686D;
+            --rosa-antigo: #CB7790;
+            --vinho-medio: #4D363D;
+            --vinho-escuro: #331C23;
+            --vinho-profundo: #33131D;
+
+            --papel-vintage: #F6F0F1;
+            --cartao-creme: #FCF9F9;
+            --borda-vintage: #D8C3C9;
+        }
+
+        body {
+            background-color: var(--papel-vintage);
+            background-image: radial-gradient(var(--borda-vintage) 0.75px, transparent 0.75px);
+            background-size: 18px 18px;
+            color: var(--vinho-escuro);
+            font-family: 'Lora', Georgia, serif;
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, legend {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        /* --- CABEÇALHO VINTAGE --- */
+        .hero-reserva {
+            position: relative;
+            width: 100%;
+            padding: 65px 20px;
+            text-align: center;
+            background-color: var(--vinho-profundo);
+            background-image: linear-gradient(rgba(51, 19, 29, 0.85), rgba(77, 54, 61, 0.85)),
+                              url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvUDWL5rKsB0_F3cDGp_7KQ25x5DXT4dR3-aIrdf7zwzlV6FMoozgYRqI6&s=10');
+            background-size: cover;
+            background-position: center;
+            border-bottom: 5px double var(--rosa-antigo);
+        }
+
+        .hero-box {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 28px 25px;
+            border: 1px solid rgba(203, 119, 144, 0.45);
+            background: rgba(51, 28, 35, 0.55);
+            backdrop-filter: blur(4px);
+        }
+
+        .subtitulo-vintage {
+            display: block;
+            color: var(--rosa-antigo);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .hero-reserva h1 {
+            font-size: 2.8rem;
+            color: var(--papel-vintage);
+            letter-spacing: 1.5px;
+            font-weight: 800;
+            text-shadow: 2px 3px 10px rgba(51, 19, 29, 0.8);
+            margin-bottom: 10px;
+        }
+
+        .hero-reserva p {
+            color: #E7D5DA;
+            font-size: 1.08rem;
+            font-style: italic;
+        }
+
+        /* --- CONTAINER DO FORMULÁRIO --- */
+        main {
+            max-width: 860px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .cartao-formulario {
+            background-color: var(--cartao-creme);
+            border: 1px solid var(--borda-vintage);
+            outline: 4px solid var(--cartao-creme);
+            box-shadow: 0 10px 28px rgba(77, 54, 61, 0.14);
+            border-radius: 6px;
+            padding: 38px;
+        }
+
+        .intro-reserva {
+            text-align: center;
+            padding-bottom: 24px;
+            margin-bottom: 28px;
+            border-bottom: 2px double var(--mauve-rosado);
+        }
+
+        .intro-reserva p {
+            color: var(--vinho-medio);
+            font-size: 1.05rem;
+            font-style: italic;
+        }
+
+        /* --- FIELDSETS E GRUPOS DE CAMPOS --- */
+        fieldset {
+            border: 1px solid var(--borda-vintage);
+            background-color: var(--papel-vintage);
+            border-radius: 5px;
+            padding: 24px;
+            margin-bottom: 26px;
+        }
+
+        legend {
+            background-color: var(--vinho-escuro);
+            color: var(--papel-vintage);
+            padding: 5px 16px;
+            border-radius: 3px;
+            border: 1px solid var(--rosa-antigo);
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+        }
+
+        .grid-campos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .campo-full {
+            grid-column: 1 / -1;
+        }
+
+        .campo-grupo {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label.titulo-campo {
+            font-weight: 600;
+            color: var(--vinho-profundo);
+            font-size: 0.96rem;
+        }
+
+        /* --- INPUTS E SELECTS --- */
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="time"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 11px 14px;
+            background-color: var(--cartao-creme);
+            border: 1px solid var(--mauve-rosado);
+            border-radius: 4px;
+            color: var(--vinho-profundo);
+            font-family: 'Lora', Georgia, serif;
+            font-size: 0.96rem;
+            transition: all 0.25s ease;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--rosa-antigo);
+            box-shadow: 0 0 0 3px rgba(203, 119, 144, 0.22);
+            background-color: #ffffff;
+        }
+
+        input::placeholder {
+            color: var(--cinza-ameixa);
+            font-style: italic;
+        }
+
+        /* --- OPÇÕES DE RÁDIO --- */
+        .opcoes-radio {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding-top: 4px;
+        }
+
+        .radio-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background-color: var(--cartao-creme);
+            border: 1px solid var(--borda-vintage);
+            padding: 8px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.94rem;
+            color: var(--vinho-escuro);
+            transition: all 0.2s ease;
+        }
+
+        .radio-label:hover {
+            border-color: var(--rosa-antigo);
+            background-color: rgba(203, 119, 144, 0.1);
+        }
+
+        input[type="radio"] {
+            accent-color: var(--vinho-escuro);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        /* --- BOTÕES E NAVEGAÇÃO --- */
+        .botoes-form {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn-enviar,
+        .btn-limpar {
+            padding: 13px 34px;
+            border-radius: 4px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: 1.05rem;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-enviar {
+            background-color: var(--vinho-escuro);
+            color: var(--papel-vintage);
+            border: 2px solid var(--rosa-antigo);
+            box-shadow: 0 5px 15px rgba(51, 19, 29, 0.2);
+        }
+
+        .btn-enviar:hover {
+            background-color: var(--rosa-antigo);
+            color: var(--vinho-profundo);
+            transform: translateY(-2px);
+        }
+
+        .btn-limpar {
+            background-color: transparent;
+            color: var(--vinho-medio);
+            border: 2px solid var(--mauve-rosado);
+        }
+
+        .btn-limpar:hover {
+            background-color: var(--vinho-medio);
+            color: var(--papel-vintage);
+        }
+
+        .voltar-container {
+            text-align: center;
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--mauve-rosado);
+        }
+
+        .link-voltar {
+            display: inline-block;
+            color: var(--vinho-profundo);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.98rem;
+            padding: 8px 18px;
+            border-radius: 4px;
+            transition: all 0.25s ease;
+        }
+
+        .link-voltar:hover {
+            color: var(--rosa-antigo);
+            background-color: rgba(77, 54, 61, 0.08);
+        }
+
+        /* --- RODAPÉ --- */
+        footer {
+            text-align: center;
+            color: var(--cinza-ameixa);
+            font-size: 0.92rem;
+            font-style: italic;
+            padding: 30px 20px;
+            border-top: 2px double var(--mauve-rosado);
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 680px) {
+            .hero-reserva h1 {
+                font-size: 2.1rem;
+            }
+
+            .cartao-formulario {
+                padding: 22px 18px;
+            }
+
+            .grid-campos {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="hero-reserva">
+        <div class="hero-box">
+            <span class="subtitulo-vintage">• Passaporte & Roteiros •</span>
+            <h1>Reserve sua Viagem</h1>
+            <p>Transforme o sonho de explorar a Rússia em uma experiência inesquecível</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="cartao-formulario">
+            <div class="intro-reserva">
+                <p>
+                    <strong>Reserve com a gente!</strong> Sonha em conhecer a Rússia?<br>
+                    Nós ajudamos você a transformar esse sonho em realidade! Escolha seu destino, planeje suas aventuras e prepare-se para conhecer cidades incríveis, paisagens fascinantes e uma cultura cheia de história.
+                </p>
+            </div>
+
+            <form onsubmit="alert('Reserva enviada com sucesso! Entraremos em contato em breve.'); return false;">
+                
+                <!-- BLOCO 1: DADOS DO VIAJANTE -->
+                <fieldset>
+                    <legend>Dados do Viajante</legend>
+                    <div class="grid-campos">
+                        <div class="campo-grupo campo-full">
+                            <label class="titulo-campo" for="nome">Nome Completo:</label>
+                            <input type="text" id="nome" name="nome" placeholder="Coloque aqui seu nome completo" required>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label class="titulo-campo" for="email">E-mail:</label>
+                            <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label class="titulo-campo" for="telefone">Telefone:</label>
+                            <input type="tel" id="telefone" name="telefone" placeholder="(XX) XXXXX-XXXX" required>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label class="titulo-campo" for="nascimento">Data de Nascimento:</label>
+                            <input type="date" id="nascimento" name="nascimento">
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label class="titulo-campo">Sexo:</label>
+                            <div class="opcoes-radio">
+                                <label class="radio-label"><input type="radio" name="sexo" value="Feminino"> Feminino</label>
+                                <label class="radio-label"><input type="radio" name="sexo" value="Masculino"> Masculino</label>
+                                <label class="radio-label"><input type="radio" name="sexo" value="Outros"> Outros</label>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- BLOCO 2: DETALHES DO ROTEIRO -->
+                <fieldset>
+                    <legend>Detalhes do Roteiro</legend>
+                    <div class="grid-campos">
+                        <div class="campo-grupo campo-full">
+                            <label class="titulo-campo" for="destino">Locais disponíveis para reserva:</label>
+                            <select name="destino" id="destino" required>
+                                <option value="">Escolha aqui seu destino...</option>
+                                <option value="moscou">Moscou — Praça Vermelha & Kremlin</option>
+                                <option value="sao-petersburgo">São Petersburgo — Palácios & Hermitage</option>
+                                <option value="kazan">Cazã (Kazan) — Capital do Tartaristão</option>
+                                <option value="sochi">Sóchi — Riviera Russa & Mar Negro</option>
+                            </select>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label class="titulo-campo" for="data_reserva">Data da reserva:</label>
+                            <input type="date" id="data_reserva" name="data_reserva" required>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label class="titulo-campo" for="horario_reserva">Horário preferencial:</label>
+                            <input type="time" id="horario_reserva" name="horario_reserva">
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label class="titulo-campo" for="dias">Quantos dias pretendem ficar?</label>
+                            <input type="number" id="dias" name="dias" min="2" max="15" placeholder="2 a 15 dias">
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label class="titulo-campo" for="adultos">Quantidade de adultos:</label>
+                            <input type="number" id="adultos" name="adultos" min="1" max="5" value="1">
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label class="titulo-campo" for="criancas">Quantidade de crianças:</label>
+                            <input type="number" id="criancas" name="criancas" min="0" max="5" value="0">
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label class="titulo-campo">Possui animais de estimação?</label>
+                            <div class="opcoes-radio">
+                                <label class="radio-label"><input type="radio" name="pets" value="sim"> Sim</label>
+                                <label class="radio-label"><input type="radio" name="pets" value="nao"> Não</label>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- BLOCO 3: PAGAMENTO -->
+                <fieldset>
+                    <legend>Forma de Pagamento</legend>
+                    <div class="campo-grupo">
+                        <label class="titulo-campo">Selecione como deseja realizar o pagamento:</label>
+                        <div class="opcoes-radio">
+                            <label class="radio-label"><input type="radio" name="pagamento" value="pix" required> Pix</label>
+                            <label class="radio-label"><input type="radio" name="pagamento" value="debito"> Cartão de Débito</label>
+                            <label class="radio-label"><input type="radio" name="pagamento" value="credito"> Cartão de Crédito</label>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- BOTÕES -->
+                <div class="botoes-form">
+                    <input class="btn-limpar" type="reset" value="Limpar Campos">
+                    <input class="btn-enviar" type="submit" value="Confirmar Reserva">
+                </div>
+
+                <div class="voltar-container">
+                    <a class="link-voltar" href="../html/turismo.html">&larr; Voltar à página inicial</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>Guia Editorial &bull; Todos os direitos reservados &copy; Lau Souza 2026</p>
+    </footer>
+
+</body>
+
+</html>

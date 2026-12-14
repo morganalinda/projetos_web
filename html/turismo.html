@@ -3,14 +3,19 @@
 
 <head>
     <meta name="Autor" content="Lau Souza">
-    <meta name="Keywords" content="Turismo, Russia, Moscou, Pelmeni">
+    <meta name="Keywords" content="Turismo, Russia, Moscou, Pelmeni, Cultura Russa">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Descubra a Rússia | Guia de Turismo</title>
-    <link rel="icon" type="image/x-icon" href="https://img.icons8.com/?size=100&id=n9U8ipe42Fep&format=png&color=0284c7">
-    
+    <title>Descubra a Rússia | Guia Vintage de Turismo</title>
+    <link rel="icon" type="image/x-icon" href="https://img.icons8.com/?size=100&id=n9U8ipe42Fep&format=png&color=CB7790">
+
+    <!-- Fontes Clássicas para Estética Vintage -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+
     <style>
-        /* --- RESET E VARIÁVEIS (CORES CLARAS E MODERNAS) --- */
+        /* --- RESET E PALETA VINTAGE (BASEADA NA SUA IMAGEM) --- */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -19,35 +24,47 @@
         }
 
         :root {
-            --bg-body: #f8fafc;          /* Fundo suave cinza/azul bem claro */
-            --card-bg: #ffffff;          /* Branco puro para os cards */
-            --primary-blue: #0284c7;     /* Azul turismo vibrante */
-            --primary-hover: #0369a1;    /* Azul escuro para efeitos */
-            --soft-sky: #e0f2fe;         /* Azul celeste super claro */
-            --text-main: #1e293b;        /* Grafite escuro para leitura confortável */
-            --text-muted: #64748b;       /* Cinza médio para textos secundários */
-            --border-light: #e2e8f0;     /* Bordas sutis */
+            /* Cores exatas da sua paleta */
+            --mauve-rosado: #A27A86;
+            --cinza-ameixa: #77686D;
+            --rosa-antigo: #CB7790;
+            --vinho-medio: #4D363D;
+            --vinho-escuro: #331C23;
+            --vinho-profundo: #33131D;
+
+            /* Tons complementares de papel antigo para fundo e contraste */
+            --papel-vintage: #F6F0F1;
+            --cartao-creme: #FCF9F9;
+            --borda-vintage: #D8C3C9;
         }
 
         body {
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            line-height: 1.6;
+            background-color: var(--papel-vintage);
+            /* Textura sutil pontilhada remetendo a papel impresso antigo */
+            background-image: radial-gradient(var(--borda-vintage) 0.75px, transparent 0.75px);
+            background-size: 18px 18px;
+            color: var(--vinho-escuro);
+            font-family: 'Lora', Georgia, serif;
+            line-height: 1.75;
         }
 
-        /* --- HERO BANNER LUMINOSO --- */
+        h1, h2, h3, .ano, th {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        /* --- HERO BANNER VINTAGE --- */
         .hero {
             position: relative;
             width: 100%;
-            height: 60vh;
-            min-height: 380px;
+            height: 62vh;
+            min-height: 400px;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
             overflow: hidden;
-            border-bottom: 4px solid var(--primary-blue);
+            border-bottom: 5px double var(--rosa-antigo);
+            background-color: var(--vinho-profundo);
         }
 
         .hero-img {
@@ -57,30 +74,51 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            filter: brightness(0.55);
+            /* Filtro sépia/rosado suave para dar clima de fotografia antiga */
+            filter: sepia(0.35) contrast(1.05) brightness(0.48);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, rgba(77, 54, 61, 0.35) 0%, rgba(51, 19, 29, 0.88) 100%);
+            z-index: 1;
         }
 
         .hero-content {
             position: relative;
             z-index: 2;
-            padding: 0 20px;
-            max-width: 800px;
+            padding: 30px 25px;
+            max-width: 820px;
+            border: 1px solid rgba(203, 119, 144, 0.45);
+            background: rgba(51, 28, 35, 0.45);
+            backdrop-filter: blur(4px);
+        }
+
+        .subtitulo-vintage {
+            display: block;
+            color: var(--rosa-antigo);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
         }
 
         .hero h1 {
-            font-size: 3.2rem;
-            color: #ffffff;
-            letter-spacing: 2px;
+            font-size: 3.4rem;
+            color: var(--papel-vintage);
+            letter-spacing: 1.5px;
             font-weight: 800;
-            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-            margin-bottom: 10px;
+            text-shadow: 2px 3px 10px rgba(51, 19, 29, 0.8);
+            margin-bottom: 12px;
         }
 
         .hero p {
-            color: var(--soft-sky);
-            font-size: 1.25rem;
-            font-weight: 400;
-            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+            color: #E7D5DA;
+            font-size: 1.15rem;
+            font-style: italic;
+            margin-bottom: 0;
         }
 
         /* --- MENU DE NAVEGAÇÃO FIXO --- */
@@ -88,10 +126,9 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background-color: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-light);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            background-color: var(--vinho-escuro);
+            border-bottom: 2px solid var(--mauve-rosado);
+            box-shadow: 0 4px 16px rgba(51, 19, 29, 0.25);
             padding: 12px 0;
         }
 
@@ -99,7 +136,7 @@
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 15px;
+            gap: 10px;
             list-style: none;
             max-width: 1100px;
             margin: 0 auto;
@@ -107,117 +144,221 @@
         }
 
         #menu a {
-            color: var(--text-main);
+            color: var(--papel-vintage);
             text-decoration: none;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 600;
-            padding: 8px 18px;
-            border-radius: 20px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            padding: 7px 16px;
+            border-radius: 4px;
+            border: 1px solid transparent;
             transition: all 0.3s ease;
         }
 
         #menu a:hover {
-            color: var(--primary-blue);
-            background-color: var(--soft-sky);
+            color: #ffffff;
+            background-color: var(--vinho-medio);
+            border-color: var(--rosa-antigo);
         }
 
         /* --- CONTAINER PRINCIPAL --- */
         main {
             max-width: 1100px;
-            margin: 40px auto;
+            margin: 45px auto;
             padding: 0 20px;
         }
 
         section {
-            margin-bottom: 50px;
+            margin-bottom: 55px;
+            scroll-margin-top: 75px;
         }
 
         h2 {
-            font-size: 1.8rem;
-            color: var(--primary-blue);
-            margin-bottom: 25px;
-            font-weight: 700;
+            font-size: 2rem;
+            color: var(--vinho-profundo);
+            margin-bottom: 24px;
+            font-weight: 800;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 15px;
         }
 
         h2::after {
             content: '';
             flex: 1;
             height: 2px;
-            background: linear-gradient(90deg, var(--soft-sky), transparent);
+            background: repeating-linear-gradient(
+                90deg,
+                var(--mauve-rosado),
+                var(--mauve-rosado) 6px,
+                transparent 6px,
+                transparent 10px
+            );
         }
 
-        /* --- CARDS MODERNOS EM BRANCO --- */
+        h3 {
+            font-size: 1.4rem;
+            color: var(--vinho-medio);
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--borda-vintage);
+        }
+
+        /* --- CARDS ESTILO EDITORIAL / CARTÃO POSTAL --- */
         .cartao-turismo, .cartao-cidades, .cartao-cultura, .cartao-musica {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-light);
-            border-radius: 16px;
-            padding: 30px;
-            box-shadow: 0 10px 25px rgba(148, 163, 184, 0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background-color: var(--cartao-creme);
+            border: 1px solid var(--borda-vintage);
+            outline: 4px solid var(--cartao-creme);
+            box-shadow: 0 8px 24px rgba(77, 54, 61, 0.12);
+            border-radius: 6px;
+            padding: 32px;
+            position: relative;
         }
 
-        .cartao-turismo:hover, .cartao-cidades:hover, .cartao-cultura:hover, .cartao-musica:hover {
-            box-shadow: 0 14px 30px rgba(2, 132, 199, 0.12);
+        .espaco-topo {
+            margin-top: 28px;
         }
 
         p {
-            color: var(--text-muted);
-            margin-bottom: 12px;
+            color: var(--vinho-medio);
+            margin-bottom: 14px;
+            font-size: 1.02rem;
         }
 
-        /* --- GALERIAS DE IMAGENS ALINHADAS --- */
-        .grid-imagens {
+        p strong {
+            color: var(--vinho-profundo);
+        }
+
+        /* --- LINHA DO TEMPO (HISTÓRIA) --- */
+        .timeline-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 20px;
+            margin-top: 15px;
+        }
+
+        .timeline-item {
+            background-color: var(--papel-vintage);
+            border-left: 3px solid var(--rosa-antigo);
+            padding: 16px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .timeline-item .ano {
+            display: inline-block;
+            background-color: var(--vinho-medio);
+            color: var(--papel-vintage);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 3px;
+            margin-bottom: 8px;
+        }
+
+        .timeline-item strong {
+            display: block;
+            color: var(--vinho-profundo);
+            font-size: 1.08rem;
+            margin-bottom: 6px;
+        }
+
+        .timeline-item p {
+            font-size: 0.92rem;
+            margin-bottom: 0;
+            color: var(--cinza-ameixa);
+        }
+
+        /* --- GALERIAS DE IMAGENS ALINHADAS (ESTILO POSTAL) --- */
+        .grid-imagens {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
             margin-top: 20px;
         }
 
-        .grid-imagens img, .cartao-famosos img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            border-radius: 12px;
-            border: 1px solid var(--border-light);
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        .postal-card {
+            background-color: #ffffff;
+            padding: 10px 10px 16px 10px;
+            border: 1px solid var(--borda-vintage);
+            box-shadow: 0 5px 14px rgba(51, 28, 35, 0.1);
+            border-radius: 4px;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
-        .grid-imagens img:hover, .cartao-famosos img:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(2, 132, 199, 0.2);
+        .postal-card:hover {
+            transform: translateY(-5px) rotate(-0.5deg);
+            box-shadow: 0 12px 22px rgba(77, 54, 61, 0.22);
+            border-color: var(--rosa-antigo);
         }
 
-        /* --- TABELA MODERNA --- */
+        .postal-card img, .cartao-famosos img {
+            width: 100%;
+            height: 195px;
+            object-fit: cover;
+            border-radius: 2px;
+            filter: sepia(0.18) contrast(1.03);
+            transition: filter 0.3s ease;
+        }
+
+        .postal-card:hover img, .cartao-famosos img:hover {
+            filter: sepia(0) contrast(1.05);
+        }
+
+        .postal-card figcaption {
+            margin-top: 12px;
+            font-size: 0.9rem;
+            color: var(--cinza-ameixa);
+            line-height: 1.5;
+        }
+
+        .postal-card figcaption strong {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            color: var(--vinho-profundo);
+            font-size: 1.08rem;
+            margin-bottom: 4px;
+        }
+
+        /* --- TABELA VINTAGE --- */
+        .tabela-wrapper {
+            overflow-x: auto;
+            border-radius: 6px;
+            border: 1px solid var(--mauve-rosado);
+            box-shadow: 0 6px 18px rgba(51, 19, 29, 0.1);
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
-            background-color: var(--card-bg);
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid var(--border-light);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            background-color: var(--cartao-creme);
         }
 
         th, td {
-            padding: 16px;
+            padding: 15px 18px;
             text-align: left;
         }
 
         th {
-            background-color: var(--soft-sky);
-            color: var(--primary-blue);
-            font-weight: 700;
+            background-color: var(--vinho-medio);
+            color: var(--papel-vintage);
+            font-weight: 600;
             font-size: 0.95rem;
+            letter-spacing: 0.8px;
             text-transform: uppercase;
         }
 
         td {
-            color: var(--text-main);
-            border-bottom: 1px solid var(--border-light);
+            color: var(--vinho-escuro);
+            border-bottom: 1px solid var(--borda-vintage);
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--papel-vintage);
+        }
+
+        tbody tr:hover {
+            background-color: rgba(203, 119, 144, 0.15);
         }
 
         tr:last-child td {
@@ -227,49 +368,67 @@
         /* --- GASTRONOMIA --- */
         .comida-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
             gap: 20px;
         }
 
         .comida-item {
-            background-color: var(--bg-body);
-            padding: 20px;
-            border-radius: 12px;
-            border: 1px solid var(--border-light);
+            background-color: var(--papel-vintage);
+            padding: 16px;
+            border-radius: 4px;
+            border: 1px solid var(--borda-vintage);
+            transition: border-color 0.3s ease;
+        }
+
+        .comida-item:hover {
+            border-color: var(--rosa-antigo);
         }
 
         .comida-item img {
             width: 100%;
             height: 170px;
             object-fit: cover;
-            border-radius: 8px;
-            margin-bottom: 15px;
+            border-radius: 3px;
+            margin-bottom: 14px;
+            border: 1px solid var(--borda-vintage);
+            filter: sepia(0.15);
         }
 
         .comida-item figcaption {
-            font-size: 0.9rem;
-            color: var(--text-muted);
+            font-size: 0.92rem;
+            color: var(--cinza-ameixa);
         }
 
         .comida-item figcaption strong {
-            color: var(--primary-blue);
+            font-family: 'Playfair Display', serif;
+            color: var(--vinho-profundo);
             display: block;
-            font-size: 1.05rem;
-            margin-bottom: 4px;
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+            border-bottom: 1px dashed var(--mauve-rosado);
+            padding-bottom: 4px;
+        }
+
+        .nota-gastronomica {
+            margin-top: 24px;
+            padding: 16px 20px;
+            background-color: rgba(162, 122, 134, 0.15);
+            border-left: 4px solid var(--rosa-antigo);
+            border-radius: 0 4px 4px 0;
+        }
+
+        .nota-gastronomica p {
+            margin-bottom: 0;
+            font-size: 0.96rem;
+            color: var(--vinho-escuro);
         }
 
         /* --- FAMOSOS --- */
         .famosas {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1.1fr 0.9fr;
             gap: 30px;
             align-items: center;
-        }
-
-        @media (max-width: 768px) {
-            .famosas {
-                grid-template-columns: 1fr;
-            }
         }
 
         .texto-famosas ul {
@@ -277,20 +436,37 @@
         }
 
         .texto-famosas li {
-            margin-bottom: 15px;
-            padding-left: 14px;
-            border-left: 3px solid var(--primary-blue);
-            color: var(--text-muted);
+            margin-bottom: 16px;
+            padding-left: 16px;
+            border-left: 3px solid var(--rosa-antigo);
+            color: var(--cinza-ameixa);
+            font-size: 0.98rem;
         }
 
         .texto-famosas b {
-            color: var(--text-main);
+            font-family: 'Playfair Display', serif;
+            color: var(--vinho-profundo);
+            font-size: 1.08rem;
         }
 
         .cartao-famosos {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
+            gap: 14px;
+        }
+
+        .cartao-famosos img {
+            padding: 6px;
+            background: #ffffff;
+            border: 1px solid var(--borda-vintage);
+            box-shadow: 0 4px 10px rgba(51, 19, 29, 0.12);
+        }
+
+        /* --- CULTURA E MÚSICA --- */
+        .cultura-musica-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
         }
 
         /* --- BOTÕES DE AÇÃO --- */
@@ -303,57 +479,90 @@
         }
 
         .btn-acao {
-            background-color: var(--primary-blue);
-            color: #ffffff;
-            padding: 14px 32px;
-            border-radius: 30px;
+            background-color: var(--vinho-escuro);
+            color: var(--papel-vintage);
+            padding: 14px 34px;
+            border-radius: 4px;
+            border: 2px solid var(--rosa-antigo);
             text-decoration: none;
-            font-weight: 700;
-            letter-spacing: 0.5px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: 1.05rem;
+            letter-spacing: 1px;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(2, 132, 199, 0.3);
+            box-shadow: 0 5px 15px rgba(51, 19, 29, 0.2);
         }
 
         .btn-acao:hover {
-            background-color: var(--primary-hover);
+            background-color: var(--rosa-antigo);
+            color: var(--vinho-profundo);
             transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.4);
+            box-shadow: 0 8px 20px rgba(77, 54, 61, 0.3);
+        }
+
+        .btn-secundario {
+            background-color: transparent;
+            color: var(--vinho-escuro);
+            border: 2px solid var(--vinho-medio);
+        }
+
+        .btn-secundario:hover {
+            background-color: var(--vinho-medio);
+            color: var(--papel-vintage);
         }
 
         /* --- RODAPÉ --- */
         footer {
             text-align: center;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            padding: 30px 0;
-            border-top: 1px solid var(--border-light);
+            color: var(--cinza-ameixa);
+            font-size: 0.92rem;
+            font-style: italic;
+            padding: 32px 20px;
+            border-top: 2px double var(--mauve-rosado);
             max-width: 1100px;
             margin: 0 auto;
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+
+            .famosas, .cultura-musica-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cartao-turismo, .cartao-cidades, .cartao-cultura, .cartao-musica {
+                padding: 22px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <!-- HERO BANNER -->
-    <div class="hero">
+    <!-- HERO BANNER VINTAGE -->
+    <header class="hero">
         <img class="hero-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvUDWL5rKsB0_F3cDGp_7KQ25x5DXT4dR3-aIrdf7zwzlV6FMoozgYRqI6&s=10" alt="Rússia Banner">
+        <div class="hero-overlay"></div>
         <div class="hero-content">
+            <span class="subtitulo-vintage">• Edição de Viagem & História •</span>
             <h1>Conheça a Rússia</h1>
-            <p>Sua próxima jornada inesquecível pelo maior país do mundo</p>
+            <p>Uma jornada atemporal pelas cúpulas douradas, palácios imperiais e tradições do maior país do mundo</p>
         </div>
-    </div>
+    </header>
 
     <!-- MENU DE NAVEGAÇÃO FIXO -->
     <div class="cartao-a">
         <nav id="menu">
             <ul id="lista_menu">
-                <li><a href="#principais_pontos">Pontos Turísticos</a></li>
-                <li><a href="#cidades_turisticas">Cidades</a></li>
-                <li><a href="#comidas_tipicas">Gastronomia</a></li>
-                <li><a href="#figuras_famosas">Personalidades</a></li>
-                <li><a href="#cultura_tradiçoes">Cultura</a></li>
-                <li><a href="#musica_id">Música</a></li>
+                <li><a href="#historia_russia">História</a></li>
+                <li><a href="#secao_pontos">Pontos Turísticos</a></li>
+                <li><a href="#secao_cidades">Cidades</a></li>
+                <li><a href="#secao_comidas">Gastronomia</a></li>
+                <li><a href="#secao_famosos">Personalidades</a></li>
+                <li><a href="#secao_cultura_musica">Cultura & Música</a></li>
             </ul>
         </nav>
     </div>
@@ -362,23 +571,39 @@
         <!-- SOBRE & HISTÓRIA -->
         <section id="historia_russia">
             <div class="cartao-turismo">
-                <h2>Visite e Reserve!</h2>
+                <h2>Bem-vindo à Terra dos Czares</h2>
                 <p id="historiarussia">
-                    Bem-vindo à Rússia! Um país fascinante cheio de dimensões impressionantes, conhecido por sua história milenar, diversidade cultural e paisagens naturais extraordinárias. Localizada entre a Europa e a Ásia, reúne cidades modernas, vilarejos históricos, florestas gigantescas, montanhas, lagos e regiões cobertas de neve.
+                    Um país fascinante de dimensões continentais, conhecido por sua história milenar, arquitetura monumental e paisagens que vão das estepes geladas da Sibéria aos canais elegantes do Báltico. Localizada entre a Europa e a Ásia, a Rússia preserva o encanto de antigos impérios ao lado de metrópoles vibrantes.
                 </p>
                 <p>
-                    Sua capital, Moscou, mistura construções históricas com arranha-céus e uma vida urbana movimentada. Já São Petersburgo encanta os visitantes com seus palácios, canais, museus e arquitetura inspirada em diferentes estilos europeus.
+                    Enquanto <strong>Moscou</strong> impressiona com as muralhas do Kremlin e a icônica Catedral de São Basílio, <strong>São Petersburgo</strong> transporta os viajantes para a era dos czares com seus palácios barrocos, pontes levadiças e noites brancas no verão.
                 </p>
             </div>
 
-            <br>
-
-            <div class="cartao-turismo">
-                <h2>História da Rússia</h2>
-                <p><strong>Império Russo:</strong> A partir de 1721, a Rússia tornou-se um império e São Petersburgo transformou-se em uma capital imperial e centro cultural.</p>
-                <p><strong>Revolução Russa de 1917:</strong> A monarquia foi derrubada e iniciou-se a formação de um novo sistema político.</p>
-                <p><strong>União Soviética:</strong> Criada em 1922, a URSS destacou-se na Segunda Guerra Mundial e protagonizou a corrida espacial enviando o primeiro ser humano ao espaço em 1961.</p>
-                <p><strong>Rússia Contemporânea:</strong> Em 1991, passou a existir como Federação Russa independente, mantendo sua enorme influência mundial.</p>
+            <div class="cartao-turismo espaco-topo">
+                <h2>Crônicas da História Russa</h2>
+                <div class="timeline-grid">
+                    <div class="timeline-item">
+                        <span class="ano">1721</span>
+                        <strong>Império Russo</strong>
+                        <p>Pedro, o Grande, transforma a Rússia em império e funda São Petersburgo como sua janela para a Europa e centro das artes.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="ano">1917</span>
+                        <strong>Revolução Russa</strong>
+                        <p>O fim da dinastia Romanov marca uma ruptura histórica profunda, dando origem a uma nova estrutura política e social.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="ano">1922 — 1991</span>
+                        <strong>União Soviética</strong>
+                        <p>Era marcada pela arquitetura monumental, vitórias na Segunda Guerra Mundial e o pioneirismo na corrida espacial com Yuri Gagarin.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="ano">1991 — Hoje</span>
+                        <strong>Federação Russa</strong>
+                        <p>O renascimento cultural e econômico contemporâneo, preservando museus seculares e tradições folclóricas.</p>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -387,120 +612,177 @@
             <h2>Principais Pontos Turísticos</h2>
             <div class="cartao-turismo">
                 <div class="grid-imagens">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLu-9HlT6SKkEkKQZI_i3VTcYpKfaQfO3_wCudbjvHrFXlDp-YTiHNl6Y&s=10" alt="Praça Vermelha">
-                    <img src="https://s2.glbimg.com/zAH6Cj6gBkJ5K3WqTghLwlpMeuU=/e.glbimg.com/og/ed/f/original/2017/10/09/1-sptb-215-web56.jpg" alt="Museu Hermitage">
-                    <img src="https://assojuris.org.br/wp-content/uploads/2023/10/Sem-titulo.png" alt="Lago Baikal">
-                    <img src="https://cdni.rbth.com/rbthmedia/images/web/it-rbth/images/2016-08/big/meraviglie_zar_peterhof.jpg" alt="Palácio Peterhof">
+                    <figure class="postal-card">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLu-9HlT6SKkEkKQZI_i3VTcYpKfaQfO3_wCudbjvHrFXlDp-YTiHNl6Y&s=10" alt="Praça Vermelha">
+                        <figcaption>
+                            <strong>Praça Vermelha & São Basílio</strong>
+                            O coração histórico de Moscou, cercado pelo Kremlin, o Museu Histórico e as cúpulas coloridas do século XVI.
+                        </figcaption>
+                    </figure>
+
+                    <figure class="postal-card">
+                        <img src="https://s2.glbimg.com/zAH6Cj6gBkJ5K3WqTghLwlpMeuU=/e.glbimg.com/og/ed/f/original/2017/10/09/1-sptb-215-web56.jpg" alt="Museu Hermitage">
+                        <figcaption>
+                            <strong>Museu Hermitage</strong>
+                            Antigo Palácio de Inverno dos czares em São Petersburgo, abriga mais de 3 milhões de obras de arte.
+                        </figcaption>
+                    </figure>
+
+                    <figure class="postal-card">
+                        <img src="https://assojuris.org.br/wp-content/uploads/2023/10/Sem-titulo.png" alt="Lago Baikal">
+                        <figcaption>
+                            <strong>Lago Baikal</strong>
+                            Conhecido como a "Pérola da Sibéria", é o lago mais profundo e antigo do mundo, famoso por seu gelo cristalino no inverno.
+                        </figcaption>
+                    </figure>
+
+                    <figure class="postal-card">
+                        <img src="https://cdni.rbth.com/rbthmedia/images/web/it-rbth/images/2016-08/big/meraviglie_zar_peterhof.jpg" alt="Palácio Peterhof">
+                        <figcaption>
+                            <strong>Palácio de Peterhof</strong>
+                            A "Versalhes Russa", célebre por seus jardins simétricos e dezenas de fontes douradas movidas pela gravidade.
+                        </figcaption>
+                    </figure>
                 </div>
             </div>
         </section>
 
         <!-- TABELA -->
         <section id="secao_turisticos">
-            <h2>Tabela de Destinos</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Pontos Turísticos</th>
-                        <th>Localidade</th>
-                        <th>Valor de Acesso</th>
-                        <th>Horários</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Praça Vermelha</td>
-                        <td>Moscou</td>
-                        <td>Gratuito</td>
-                        <td>Toda hora</td>
-                    </tr>
-                    <tr>
-                        <td>Museu Hermitage</td>
-                        <td>São Petersburgo</td>
-                        <td>700/1200 rublos</td>
-                        <td>11:00 às 20:00</td>
-                    </tr>
-                    <tr>
-                        <td>Lago Baikal</td>
-                        <td>Sibéria</td>
-                        <td>Gratuito</td>
-                        <td>Toda hora</td>
-                    </tr>
-                    <tr>
-                        <td>Palácio De Peterhof</td>
-                        <td>São Petersburgo</td>
-                        <td>Variado</td>
-                        <td>09:00 às 20:00</td>
-                    </tr>
-                    <tr>
-                        <td>Teatro Bolshoi</td>
-                        <td>Moscou</td>
-                        <td>Pago</td>
-                        <td>11:00 às 20:00</td>
-                    </tr>
-                </tbody>
-            </table>
+            <h2>Guia Prático de Visitação</h2>
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ponto Turístico</th>
+                            <th>Localidade</th>
+                            <th>Ingresso Estimado</th>
+                            <th>Horário</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Praça Vermelha</strong></td>
+                            <td>Moscou</td>
+                            <td>Gratuito (acesso externo)</td>
+                            <td>24 horas</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Museu Hermitage</strong></td>
+                            <td>São Petersburgo</td>
+                            <td>500 a 1.200 rublos</td>
+                            <td>11:00 às 20:00</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Lago Baikal</strong></td>
+                            <td>Sibéria (Irkutsk)</td>
+                            <td>Gratuito</td>
+                            <td>24 horas</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Palácio de Peterhof</strong></td>
+                            <td>São Petersburgo</td>
+                            <td>750 a 1.500 rublos</td>
+                            <td>09:00 às 20:00</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Teatro Bolshoi</strong></td>
+                            <td>Moscou</td>
+                            <td>A partir de 2.000 rublos</td>
+                            <td>11:00 às 20:00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
         <!-- CIDADES -->
         <section id="secao_cidades">
-            <h2>Cidades Turísticas</h2>
+            <h2>Cidades Históricas & Destinos</h2>
             <div class="cartao-cidades">
-                <p><strong>Moscou:</strong> Capital, maior cidade e principal centro político e cultural da Rússia.</p>
-                <p><strong>São Petersburgo:</strong> Coração cultural apelidado de a "Veneza do Norte" por seus canais.</p>
-                <p><strong>Cazã:</strong> Encantadora capital da República do Tartaristão.</p>
-                
+                <div class="cidades-info">
+                    <p><strong>Moscou:</strong> A metrópole vibrante onde o passado medieval do Kremlin encontra as luxuosas estações de metrô soviéticas decoradas como palácios subterrâneos.</p>
+                    <p><strong>São Petersburgo:</strong> Apelidada de "Veneza do Norte", é o berço da literatura e do balé clássico russo, cortada pelo rio Neva e canais românticos.</p>
+                    <p><strong>Cazã:</strong> Capital do Tartaristão, onde a cultura eslava e a tártara convivem em harmonia, com mesquitas e catedrais lado a lado.</p>
+                    <p><strong>Anel de Ouro (Suzdal e Vladimir):</strong> Conjunto de cidades medievais a nordeste de Moscou com mosteiros antigos, arquitetura em madeira e atmosfera rural preservada.</p>
+                </div>
+
                 <div class="grid-imagens">
-                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Moscow-City_%2836211143494%29_%28crop%29.jpg/250px-Moscow-City_%2836211143494%29_%28crop%29.jpg" alt="Moscou">
-                    <img src="https://media.digitalnomads.world/wp-content/uploads/2021/07/20115759/saint-petersburg-digital-nomads.jpg" alt="São Petersburgo">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoPPDv1aOSNlFapA1-ZhJ_cjnK5QU9Q0sT8z8Ay29-nGSpOPXczVp8yStg&s=10" alt="Cazã">
+                    <figure class="postal-card">
+                        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Moscow-City_%2836211143494%29_%28crop%29.jpg/250px-Moscow-City_%2836211143494%29_%28crop%29.jpg" alt="Moscou">
+                        <figcaption><strong>Moscou</strong></figcaption>
+                    </figure>
+                    <figure class="postal-card">
+                        <img src="https://media.digitalnomads.world/wp-content/uploads/2021/07/20115759/saint-petersburg-digital-nomads.jpg" alt="São Petersburgo">
+                        <figcaption><strong>São Petersburgo</strong></figcaption>
+                    </figure>
+                    <figure class="postal-card">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoPPDv1aOSNlFapA1-ZhJ_cjnK5QU9Q0sT8z8Ay29-nGSpOPXczVp8yStg&s=10" alt="Cazã">
+                        <figcaption><strong>Cazã</strong></figcaption>
+                    </figure>
                 </div>
             </div>
         </section>
 
         <!-- GASTRONOMIA -->
         <section id="secao_comidas">
-            <h2>Comidas Típicas</h2>
+            <h2>Sabores & Gastronomia Tradicional</h2>
             <div class="cartao-turismo">
                 <div class="comida-grid">
                     <div class="comida-item">
                         <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYAjFaLvY0GowCsDoaCZFZM9t3dSg8fOgurDPw0fNNrq_uXUO9ZV5ojSo&s=10" alt="Pelmeni">
-                        <figcaption><strong>Pelmeni</strong> Pastéis de carne servidos com manteiga ou creme azedo (smetana).</figcaption>
+                        <figcaption>
+                            <strong>Pelmeni</strong>
+                            Massa fina recheada com carnes temperadas, cozida em caldo e servida com manteiga derretida, endro fresco e <em>smetana</em> (creme azedo).
+                        </figcaption>
                     </div>
 
                     <div class="comida-item">
                         <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHIRvhMqDFD5mpOtohGQUbhD6BLOfBj6FZ6kCkrtsOJcQBBNufI5tvD00&s=10" alt="Strogonoff">
-                        <figcaption><strong>Strogonoff Russo</strong> Carne bovina com molho cremoso tradicional à base de smetana e mostarda.</figcaption>
+                        <figcaption>
+                            <strong>Strogonoff Russo</strong>
+                            Criado no século XIX para a família Stroganov: tiras de filé salteadas com cogumelos, mostarda e creme azedo, acompanhadas de batatas palha ou purê.
+                        </figcaption>
                     </div>
 
                     <div class="comida-item">
                         <img src="https://upload.wikimedia.org/wikipedia/commons/2/23/Honey_cake_Medovik.jpg" alt="Medovik">
-                        <figcaption><strong>Medovik</strong> Bolo tradicional de mel feito com várias camadas finas e creme suave.</figcaption>
+                        <figcaption>
+                            <strong>Medovik</strong>
+                            Clássico bolo imperial de mel composto por até dez camadas finas de massa caramelizada intercaladas com creme suave de leite condensado ou smetana.
+                        </figcaption>
                     </div>
 
                     <div class="comida-item">
                         <img src="https://www.babaganosh.org/wp-content/uploads/2015/06/syrniki-recipe-russian-cheese-pancakes-2.jpg" alt="Syrniki">
-                        <figcaption><strong>Syrniki</strong> Panquecas doces de queijo tvorog perfeitas para o café da manhã.</figcaption>
+                        <figcaption>
+                            <strong>Syrniki</strong>
+                            Panquecas douradas feitas com queijo fresco <em>tvorog</em>, servidas quentes no café da manhã com geleia de frutas vermelhas ou mel.
+                        </figcaption>
                     </div>
+                </div>
+
+                <div class="nota-gastronomica">
+                    <p><strong>Para acompanhar:</strong> Não deixe de experimentar os <strong>Blinis</strong> (panquecas finas servidas com caviar ou geleia), a sopa vibrante <strong>Borscht</strong> (feita à base de beterraba) e o tradicional chá preto servido no <strong>Samovar</strong>, acompanhado de biscoitos <em>Pryaniki</em>.</p>
                 </div>
             </div>
         </section>
 
         <!-- FAMOSOS -->
         <section id="secao_famosos">
-            <h2>Figuras Famosas na Rússia</h2>
+            <h2>Personalidades & Ícones Russos</h2>
             <div class="cartao-turismo">
                 <div class="famosas">
                     <div class="texto-famosas">
                         <ul>
-                            <li><b>Alexandra Trusova:</b> Conhecida pelos saltos quádruplos e medalha de prata olímpica.</li>
-                            <li><b>IC3PEAK:</b> Duo de música eletrônica experimental e estética marcante.</li>
-                            <li><b>MIA BOYKA:</b> Cantora popular entre o público jovem.</li>
-                            <li><b>Irina Shayk:</b> Modelo internacional famosa mundialmente.</li>
+                            <li><b>Alexandra Trusova:</b> Patinadora artística conhecida mundialmente como o "Foguete Russo" por ser a primeira mulher a aterrissar múltiplos saltos quádruplos em competições olímpicas.</li>
+                            <li><b>IC3PEAK:</b> Duo moscovita de música eletrônica experimental e witch house, aclamado pela estética visual sombria, poética e vanguardista.</li>
+                            <li><b>MIA BOYKA:</b> Cantora pop contemporânea de grande destaque entre o público jovem na cena musical russa atual.</li>
+                            <li><b>Irina Shayk:</b> Supermodelo internacional nascida em Yemanzhelinsk, ícone das passarelas de alta-costura em Paris, Milão e Nova York.</li>
                         </ul>
                     </div>
                     <div class="cartao-famosos">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxRRc9E_-yjREHrTInQnn0IohYAEH0mdZC9BSf36VhdhGaxi5b7abpvnlo&s=10" alt="Trusova">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxRRc9E_-yjREHrTInQnn0IohYAEH0mdZC9BSf36VhdhGaxi5b7abpvnlo&s=10" alt="Alexandra Trusova">
                         <img src="https://i.scdn.co/image/ab6761610000517488b9cf4b179ce084b90cccc9" alt="IC3PEAK">
                         <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHtnWq36S-H61F4fzxYFsOL9vguEtXMIshE5ZaW9QEm8eXy5GavyRRIMQ&s=10" alt="MIA BOYKA">
                         <img src="https://s2-quem.glbimg.com/0-07gW6SoCUk31bbNbzzaeNgg_U=/0x0:764x764/fit-in/822x764/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_b0f0e84207c948ab8b8777be5a6a4395/internal_photos/bs/2022/V/S/vlOSEdRcaJN7sAy97cSg/2020-03-04-irina-shayk.jpeg" alt="Irina Shayk">
@@ -511,26 +793,35 @@
 
         <!-- CULTURA E MÚSICA -->
         <section id="secao_cultura_musica">
-            <h2>Cultura & Gêneros Musicais</h2>
-            <div class="cartao-cultura">
-                <p><strong>Maslenitsa:</strong> Festa tradicional de despedida do inverno com deliciosos blinis!</p>
-                <p><strong>Matrioskas:</strong> Bonecas de madeira encaixadas umas dentro das outras, símbolo do artesanato russo.</p>
-                <p><strong>Banya:</strong> Tradicional sauna a vapor aquecida a lenha com pedras quentes.</p>
-                <br>
-                <p id="musica_id"><strong>Diversidade Musical:</strong> Vai da música clássica (Tchaikovsky) ao Rock, Pop e ritmos modernos de eletrônica nas grandes cidades.</p>
+            <h2>Cultura, Tradições & Música</h2>
+            <div class="cultura-musica-grid">
+                <div class="cartao-cultura">
+                    <h3>Tradições & Folclore</h3>
+                    <p><strong>Maslenitsa:</strong> Antiga festa pagã e folclórica que celebra a despedida do inverno rigoroso e a chegada da primavera com fogueiras e montanhas de panquecas <em>blinis</em>.</p>
+                    <p><strong>Matrioskas & Artesanato:</strong> Criadas no final do século XIX, as bonecas de madeira encaixadas simbolizam maternidade e fertilidade. Destacam-se também as porcelanas azuis de <em>Gzhel</em> e os xales florais de <em>Pavlovo Posad</em>.</p>
+                    <p><strong>Banya Russa:</strong> Muito mais que uma sauna a vapor aquecida com pedras e lenha, é um ritual social de purificação que inclui massagens com ramos de bétula (<em>venik</em>).</p>
+                    <p><strong>Literatura Imortal:</strong> Berço de gigantes como Liev Tolstói, Fiódor Dostoiévski, Anton Tchekhov e o poeta Aleksandr Púchkin.</p>
+                </div>
+
+                <div class="cartao-musica" id="musica_id">
+                    <h3>Paisagem Sonora & Música</h3>
+                    <p><strong>Era de Ouro Clássica & Balé:</strong> Compositores como <strong>Piotr Ilitch Tchaikovsky</strong> (<em>O Lago dos Cisnes</em>, <em>O Quebra-Nozes</em>), Serguei Rachmaninoff e Igor Stravinsky moldaram a música erudita mundial.</p>
+                    <p><strong>Folclore & Balalaica:</strong> Canções tradicionais como <em>Kalinka</em> e <em>Katyusha</em> são acompanhadas pelo som característico da <strong>balalaica</strong> (instrumento triangular de três cordas) e do acordeão <em>bayan</em>.</p>
+                    <p><strong>Pós-Punk & Cena Moderna:</strong> Da lendária banda soviética <em>Kino</em> (Viktor Tsoi) ao fenômeno atual do pós-punk melancólico (como <em>Molchat Doma</em>), pop alternativo e eletrônica underground em Moscou e São Petersburgo.</p>
+                </div>
             </div>
         </section>
 
         <!-- BOTÕES DE RESERVA/CONTATO -->
         <div class="acoes-container">
-            <a href="./Reserva.html" class="btn-acao">Reserve Agora</a>
-            <a href="./Form.html" class="btn-acao">Fale com a gente</a>
+            <a href="./Reserva.html" class="btn-acao">Reserve sua Viagem</a>
+            <a href="./Form.html" class="btn-acao btn-secundario">Fale Conosco</a>
         </div>
     </main>
 
     <footer>
-        <p>Todos os direitos reservados &copy; lau 2026</p>
+        <p>Guia Editorial &bull; Todos os direitos reservados &copy; Lau Souza 2026</p>
     </footer>
 
 </body>
-</html> ,
+</html>

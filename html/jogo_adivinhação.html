@@ -1,27 +1,215 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jogo de Adivinhação</title>
-    <script src="../js/script_jogo.js"></script>
-</head>
-<body>
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>jogo de adivinhação.</title>
+    <link rel="stylesheet" href="../css/estilo_jogo.css" />
+    <script src="../js/script_jogo.js" defer></script>
+  </head>
+  <body>
+    <!-- Camada para partículas e efeitos de vitória/derrota -->
+    <div id="camada-efeitos" aria-hidden="true"></div>
 
-    <h1>Jogo de Adivinhação</h1>
-    <form>
-     <h3>Escolha o nivel do Jogo
-    <select name="nivel" id="nivel">
-    <option value="facil"> Fácil</option>
-    <option value="medio"> Médio</option>
-    <option value="dificil"> Difícil</option>
-    </select>
-    </h3>   
-    <input type="submit" value="Play" onclick="Jogar()">
+    <div class="pagina-editorial" id="palcoPrincipal">
+      <!-- Navegação superior minimalista em pílulas lilás -->
+      <nav class="nav-pilulas" aria-label="Navegação do jogo">
+        <a href="#secao-adivinhacao" class="pilula ativa">jogar.</a>
+        <a href="#secao-adivinhacao" class="pilula">palpites.</a>
+        <a href="#secao-sorteador" class="pilula">sorteador.</a>
+        <a href="#secao-notas" class="pilula">como jogar.</a>
+        <button type="button" class="pilula" onclick="resetarTudo()">reiniciar.</button>
+      </nav>
 
+      <!-- Banner Artístico Mangá P&B + Tipografia Dupla Sobreposta -->
+      <header class="banner-manga">
+        <img
+          src="../img/banner-manga.jpg"
+          alt="Ilustração artística em preto e branco com detalhes em lilás e roxo"
+          class="img-banner-manga"
+          onerror="this.style.display='none'"
+        />
 
-    </form>
+        <svg
+          class="arte-manga-fallback"
+          viewBox="0 0 920 310"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
+          <rect width="920" height="310" fill="#121016" />
+          <polygon points="0,0 530,0 355,310 0,310" fill="#e7e3ec" />
+          <polygon points="524,0 536,0 361,310 349,310" fill="#b39ddb" />
+          <path
+            d="M115,310 C125,215 175,160 245,148 C230,115 238,68 278,48 C322,26 378,48 392,94 C404,132 384,168 356,184 C412,198 446,245 455,310 Z"
+            fill="#141218"
+          />
+          <path
+            d="M252,188 L292,226 L266,242 L298,274 L248,310 L218,262 L248,236 Z"
+            fill="#9b7fd4"
+            opacity="0.88"
+          />
+          <circle cx="675" cy="155" r="115" fill="none" stroke="#6d529e" stroke-width="1" opacity="0.55" />
+          <circle cx="675" cy="155" r="78" fill="none" stroke="#b39ddb" stroke-width="0.8" opacity="0.4" />
+          <g stroke="#e7e3ec" stroke-width="0.7" opacity="0.22">
+            <line x1="460" y1="28" x2="880" y2="28" />
+            <line x1="485" y1="62" x2="895" y2="62" />
+            <line x1="510" y1="255" x2="885" y2="255" />
+            <line x1="530" y1="282" x2="860" y2="282" />
+          </g>
+        </svg>
 
-    
-</body>
+        <div class="ve-lilas-banner" aria-hidden="true"></div>
+
+        <div class="emblema-circular">
+          <span id="badgeIntervalo">1—100</span>
+          <small id="badgeDificuldade">difícil</small>
+        </div>
+
+        <div class="titulos-sobrepostos">
+          <span class="titulo-fundo" aria-hidden="true">adivinhação.</span>
+          <h1 class="titulo-frente">adivinhação.</h1>
+        </div>
+      </header>
+
+      <!-- Faixa rápida de regras do jogo em 2 colunas -->
+      <section class="intro-editorial" id="secao-notas">
+        <div class="coluna-bio">
+          <p>
+            <span class="tag-lilas">COMO JOGAR</span>
+            <span class="traco-editorial"></span>
+            escolha a dificuldade, descubra o número secreto com as dicas de
+            <em>maior ou menor</em> e não deixe suas chances acabarem.
+          </p>
+        </div>
+
+        <div class="divisor-vertical" aria-hidden="true"></div>
+
+        <div class="coluna-data">
+          <span class="rotulo-serif">level</span>
+          <span class="ano-lilas" id="nivelIndicador">03.</span>
+        </div>
+      </section>
+
+      <hr class="linha-divisoria" />
+
+      <!-- Área Principal com as Duas Funcionalidades -->
+      <main class="grade-funcionalidades">
+        <!-- FUNCIONALIDADE 1: ADIVINHAR O NÚMERO -->
+        <section class="bloco-jogo" id="secao-adivinhacao">
+          <div class="cabecalho-bloco">
+            <span class="indice-bloco">01 / JOGO PRINCIPAL</span>
+            <h2>adivinhar o número.</h2>
+          </div>
+
+          <p class="descricao-bloco">
+            o sistema ocultou um número inteiro entre <strong>1</strong> e
+            <strong id="limiteMaximoTexto">100</strong>. descubra-o em até
+            <span id="maxTentativasTexto">8</span> tentativas.
+          </p>
+
+          <!-- Seletor de dificuldade -->
+          <div class="controle-dificuldade">
+            <label for="seletorDificuldade">dificuldade</label>
+            <select id="seletorDificuldade" onchange="iniciarNovoJogo()">
+              <option value="facil">fácil — 1 a 20</option>
+              <option value="medio">médio — 1 a 50</option>
+              <option value="dificil" selected>difícil — 1 a 100</option>
+            </select>
+          </div>
+
+          <!-- Indicadores de status -->
+          <div class="painel-status">
+            <div class="item-status">
+              <span class="status-label">tentativas feitas</span>
+              <span class="status-valor" id="tentativasFeitas">0</span>
+            </div>
+            <div class="item-status">
+              <span class="status-label">chances restantes</span>
+              <span class="status-valor destaque-lilas" id="chancesRestantes">8</span>
+            </div>
+          </div>
+
+          <!-- Mensagem de feedback (maior / menor / vitória / derrota) -->
+          <div class="caixa-feedback" id="feedbackAdivinhacao">
+            digite um palpite para começar a partida.
+          </div>
+
+          <!-- Entrada de palpite -->
+          <form class="form-palpite" onsubmit="verificarPalpite(event)">
+            <input
+              type="number"
+              id="inputPalpite"
+              min="1"
+              max="100"
+              placeholder="01 — 100"
+              required
+            />
+            <button type="submit" id="btnEnviarPalpite">chutar.</button>
+          </form>
+
+          <!-- Histórico discreto dos palpites anteriores -->
+          <div class="historico-palpites" id="historicoPalpites"></div>
+
+          <button type="button" class="btn-secundario" onclick="iniciarNovoJogo()">
+            nova partida.
+          </button>
+        </section>
+
+        <!-- Asterisco Editorial Central -->
+        <div class="coluna-asterisco" aria-hidden="true">
+          <span class="asterisco-editorial">*</span>
+        </div>
+
+        <!-- FUNCIONALIDADE 2: SORTEADOR DE NÚMEROS -->
+        <section class="bloco-jogo" id="secao-sorteador">
+          <div class="cabecalho-bloco">
+            <span class="indice-bloco">02 / MODO EXTRA</span>
+            <h2>sorteador.</h2>
+          </div>
+
+          <p class="descricao-bloco">
+            escolha um número mínimo e máximo para sortear um valor aleatório
+            na hora.
+          </p>
+
+          <div class="controles-intervalo">
+            <div class="campo-grupo">
+              <label for="inputMin">mínimo</label>
+              <input type="number" id="inputMin" value="1" />
+            </div>
+
+            <div class="campo-grupo">
+              <label for="inputMax">máximo</label>
+              <input type="number" id="inputMax" value="100" />
+            </div>
+          </div>
+
+          <!-- Visor do número sorteado -->
+          <div class="visor-sorteio" id="visorSorteio">
+            <span class="visor-legenda">número sorteado</span>
+            <div class="numero-sorteado" id="numeroSorteado">—</div>
+          </div>
+
+          <div class="acoes-sorteio">
+            <button type="button" class="btn-principal" onclick="sortearNumero()">
+              sortear.
+            </button>
+            <button type="button" class="btn-secundario" onclick="sortearNumero()">
+              sortear novamente.
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Rodapé minimalista do jogo -->
+      <footer class="rodape-editorial">
+        <span class="credito-rodape" id="rodapeModo">JOGO DE ADIVINHAÇÃO — DIFÍCIL</span>
+        <div class="barra-player">
+          <span>▶</span>
+          <span>adivinhação.</span>
+          <span>♪</span>
+        </div>
+      </footer>
+    </div>
+  </body>
 </html>
