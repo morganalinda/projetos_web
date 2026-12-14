@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Vagas de Estacionamento</title>
+  <link rel="stylesheet" href="../css/estilo_carro.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topo">
+      <span class="etiqueta">ATIVIDADE 03</span>
+      <h1>Sistema de Vagas de Estacionamento</h1>
+      <span class="ano">2026</span>
+    </header>
+
+    <section class="resumo">
+      <div class="card-info">
+        <h2>Regras de Cobrança</h2>
+        <ul>
+          <li><strong>Carro:</strong> até 2h = R$ 12 · acima de 2h = +R$ 3 por hora extra</li>
+          <li><strong>Moto:</strong> até 2h = R$ 7 · acima de 2h = +R$ 2 por hora extra</li>
+          <li><strong>Caminhão:</strong> até 2h = R$ 25 · acima de 2h = +R$ 5 por hora extra</li>
+        </ul>
+      </div>
+
+      <div class="contadores">
+        <div class="box rosa">
+          <span>VAGAS LIVRES</span>
+          <strong id="vagasLivres">20</strong>
+          <small id="vagasTotal">de 20 vagas</small>
+        </div>
+        <div class="box escuro">
+          <span>VEÍCULOS GUARDADOS</span>
+          <strong id="veiculosGuardados">0</strong>
+          <small id="tiposResumo">Carro: 0 · Moto: 0 · Caminhão: 0</small>
+        </div>
+        <div class="box branco">
+          <span>VALORES OBTIDOS</span>
+          <strong id="valoresObtidos">R$ 0,00</strong>
+          <small id="saidasResumo">0 saídas</small>
+        </div>
+      </div>
+    </section>
+
+    <main class="grade-principal">
+      <section class="painel">
+        <h2>1. Registrar Veículo</h2>
+        <form id="formVaga">
+          <label for="placa">Placa ou identificação</label>
+          <input type="text" id="placa" placeholder="Ex.: ABC-1234" required />
+
+          <div class="linha-dupla">
+            <div>
+              <label for="tipo">Tipo de veículo</label>
+              <select id="tipo">
+                <option value="carro">Carro</option>
+                <option value="moto">Moto</option>
+                <option value="caminhao">Caminhão</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="vaga">Vaga livre</label>
+              <select id="vaga"></select>
+            </div>
+          </div>
+
+          <label for="horas">Tempo de permanência (horas)</label>
+          <input type="number" id="horas" min="0.5" max="72" step="0.5" value="2" required />
+
+          <div class="previa">
+            <div><span>Valor fixo (até 2h):</span> <strong id="prevFixo">R$ 12,00</strong></div>
+            <div><span>Horas extras (&gt; 2h):</span> <strong id="prevExtra">0h (R$ 0,00)</strong></div>
+            <div class="total"><span>Total:</span> <strong id="prevTotal">R$ 12,00</strong></div>
+          </div>
+
+          <div class="botoes">
+            <button type="submit" class="btn-principal">Estacionar</button>
+            <button type="button" id="btnReset" class="btn-secundario">Zerar Dia</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="painel">
+        <h2>2. Vagas do Estacionamento</h2>
+        <p class="dica">Clique numa vaga ocupada para registrar a saída e somar o valor.</p>
+        <div id="listaVagas" class="vagas-grid"></div>
+      </section>
+    </main>
+
+    <section class="painel">
+      <h2>3. Histórico de Registros</h2>
+      <div class="tabela-rolagem">
+        <table>
+          <thead>
+            <tr>
+              <th>Vaga</th>
+              <th>Placa</th>
+              <th>Tipo</th>
+              <th>Tempo</th>
+              <th>Valor</th>
+              <th>Estado</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaCorpo">
+            <tr>
+              <td colspan="7" class="vazio">Nenhum veículo registrado ainda.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="../js/carro_est.js"></script>
+</body>
+</html>
